@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Golden Field | Premium Real Estate</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Lightbox -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" id="progressBar"></div>
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">✦</div>
+            <div class="menu-toggle" id="mobileMenu"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Estates</a></li>
+                <li><a href="#agents">Agents</a></li>
+                <li><a href="#testimonials">Stories</a></li>
+                <li><a href="#blog">Journal</a></li>
+                <li><a href="#contact">Connect</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <section id="home" class="hero">
+    <!-- Animated Background Elements -->
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    
+    <!-- Gradient Overlay -->
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <!-- Premium Badge -->
+        <div class="hero-badge">
+            <span class="badge-text">✦ PREMIUM REAL ESTATE ✦</span>
+        </div>
+        
+        <!-- Main Heading with Animated Text -->
+        <h1 class="hero-title">
+            <span class="title-line">GOLDEN FIELD REAL ESTATE</span>
+            <span class="title-line gradient-text">Find Address</span>
+        </h1>
+        
+        <!-- Description with Decorative Elements -->
+        <div class="hero-description">
+            <div class="decoration-line left"></div>
+            <p>Discover timeless elegance & architectural masterpieces</p>
+            <div class="decoration-line right"></div>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+            <a href="#properties" class="hero-cta primary">
+                <span>Explore Properties</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="hero-cta secondary">
+                <i class="fas fa-headset"></i>
+                <span>Contact Agent</span>
+            </a>
+        </div>
+        
+        <!-- Enhanced Search Bar with Glassmorphism -->
+        <div class="search-glass-enhanced">
+            <div class="search-field">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" placeholder="Enter city, neighborhood, or address" id="searchInput">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-home"></i>
+                <select>
+                    <option>Buy</option>
+                    <option>Rent</option>
+                    <option>Invest</option>
+                </select>
+            </div>
+            <div class="search-field">
+                <i class="fas fa-dollar-sign"></i>
+                <select id="priceRange">
+                    <option>Any Price</option>
+                    <option>$500k - $1M</option>
+                    <option>$1M - $2M</option>
+                    <option>$2M+</option>
+                </select>
+            </div>
+            <button onclick="handleSearch()" class="search-btn">
+                <i class="fas fa-search"></i>
+                <span>Search</span>
+            </button>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="trust-indicators">
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <span>100+ Properties Sold</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-star"></i>
+                <span>4.9 Rating (1.2k Reviews)</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-clock"></i>
+                <span>24/7 Concierge</span>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="">
+            <div class="">
+                <div class=""></div>
+            </div>
+            <div class="scroll-text"></div>
+        </div>
+    </div>
+    
+    <!-- Floating Video Button -->
+    <div class="video-promo">
+        <button class="play-btn" onclick="playVideo()">
+            <i class="fas fa-play"></i>
+        </button>
+        <span>Virtual Tour</span>
+    </div>
+</section>
+<section id="properties" class="properties-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span>✦ PREMIUM LISTINGS ✦</span>
+        </div>
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-subtitle">Discover exceptional properties tailored to your lifestyle</p>
+    </div>
+    
+    <!-- Property Type Filters -->
+    <div class="property-filters">
+        <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-th-large"></i>
+            <span>All Properties</span>
+        </button>
+        <button class="filter-btn" data-filter="house">
+            <i class="fas fa-home"></i>
+            <span>Houses</span>
+        </button>
+        <button class="filter-btn" data-filter="apartment">
+            <i class="fas fa-building"></i>
+            <span>Apartments</span>
+        </button>
+        <button class="filter-btn" data-filter="land">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Land & Plots</span>
+        </button>
+        <button class="filter-btn" data-filter="rental">
+            <i class="fas fa-key"></i>
+            <span>Rentals</span>
+        </button>
+    </div>
+    
+    <!-- Property Grid - ADD YOUR PROPERTIES HERE MANUALLY -->
+    <div class="property-grid" id="propertyGrid">
+        
+        <!-- PROPERTY 1: HOUSE FOR SALE -->
+        <div class="property-card" data-type="house" data-purpose="sale">
+            <div class="property-badge">
+                <span class="badge-featured">Featured</span>
+                <span class="badge-sale">For Sale</span>
+            </div>
+            <div class="card-img">
+                <img src="HHH1.jpg" alt="Modern Villa Estate">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">Modern Villa Estate</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$1,280,000</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-bed"></i><span>4 Beds</span></div>
+                    <div class="detail-item"><i class="fas fa-bath"></i><span>3 Baths</span></div>
+                    <div class="detail-item"><i class="fas fa-arrows-alt"></i><span>3,200 sq ft</span></div>
+                </div>
+                <div class="property-footer">
+                    <div class="property-agent">
+                    </div>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROPERTY 2: HOUSE FOR SALE -->
+        <div class="property-card" data-type="house" data-purpose="sale">
+            <div class="property-badge">
+                <span class="badge-sale">For Sale</span>
+            </div>
+            <div class="card-img">
+                <img src="HHH2.jpg" alt="Colonial Family Home">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">Family Home</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$895,000</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-bed"></i><span>3 Beds</span></div>
+                    <div class="detail-item"><i class="fas fa-bath"></i><span>2.5 Baths</span></div>
+                    <div class="detail-item"><i class="fas fa-arrows-alt"></i><span>2,400 sq ft</span></div>
+                </div>
+                </div>
+        </div>
+        
+        <!-- PROPERTY 3: APARTMENT FOR RENT -->
+        <div class="property-card" data-type="apartment" data-purpose="rent">
+            <div class="property-badge">
+                <span class="badge-rent">For Rent</span>
+            </div>
+            <div class="card-img">
+                <img src="RRRRR1.jpg" alt="Luxury Downtown Apartment">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">Luxury Downtown Apartment</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$4,500/mo</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-bed"></i><span>2 Beds</span></div>
+                    <div class="detail-item"><i class="fas fa-bath"></i><span>2 Baths</span></div>
+                    <div class="detail-item"><i class="fas fa-arrows-alt"></i><span>1,200 sq ft</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROPERTY 4: LAND FOR SALE -->
+        <div class="property-card" data-type="land" data-purpose="sale">
+            <div class="property-badge">
+                <span class="badge-land">Land</span>
+                <span class="badge-sale">For Sale</span>
+            </div>
+            <div class="card-img">
+                <img src="L1.jpg" alt="Ocean View Development Land">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">View Land</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$2,200,000</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-ruler-combined"></i><span>2.5 acres</span></div>
+                    <div class="detail-item"><i class="fas fa-tree"></i><span>Prime Location</span></div>
+                    <div class="detail-item"><i class="fas fa-water"></i><span>Clean View</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROPERTY 5: RENTAL PROPERTY (House for Rent) -->
+        <div class="property-card" data-type="rental" data-purpose="rent">
+            <div class="property-badge">
+                <span class="badge-rent">For Rent</span>
+                <span class="badge-featured">Vacation Rental</span>
+            </div>
+            <div class="card-img">
+                <img src="R1.jpg" alt="Beachfront Rental Villa">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">Rental Villa</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$6,800/mo</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-bed"></i><span>4 Beds</span></div>
+                    <div class="detail-item"><i class="fas fa-bath"></i><span>3 Baths</span></div>
+                    <div class="detail-item"><i class="fas fa-arrows-alt"></i><span>3,500 sq ft</span></div>
+                </div>
+            </div>
+        </div>
+
+                 <!-- PROPERTY 6: APARTMENT FOR SALE -->
+        <div class="property-card" data-type="apartment" data-purpose="sale">
+            <div class="property-badge">
+                <span class="badge-sale">For Sale</span>
+            </div>
+            <div class="card-img">
+                <img src="RRRR2.jpg" alt="Modern City Loft">
+                <div class="image-overlay"></div>
+                <div class="property-type-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+            </div>
+            <div class="card-info">
+                <h3 class="property-title">Modern City Loft</h3>
+                <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Juba, South Sudan</span>
+                </div>
+                <div class="property-price">$1,450,000</div>
+                <div class="property-details">
+                    <div class="detail-item"><i class="fas fa-bed"></i><span>1 Bed</span></div>
+                    <div class="detail-item"><i class="fas fa-bath"></i><span>1.5 Baths</span></div>
+                    <div class="detail-item"><i class="fas fa-arrows-alt"></i><span>950 sq ft</span></div>
+                </div>
+        </div>
+    </div>
+    
+    <!-- View All Button -->
+    <div class="view-all-container">
+        <button class="view-all-btn" onclick="viewAllProperties()">
+            <span>View All Properties</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Statistics Section - Enhanced -->
+<div class="stats-section" id="statsTrigger">
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="stat-number" data-target="60+">0</div>
+            <div class="stat-label">Properties Sold</div>
+            <div class="stat-trend">
+                <i class="fas fa-chart-line"></i>
+                <span>+23% this year</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-smile"></i>
+            </div>
+            <div class="stat-number" data-target="30+">0</div>
+            <div class="stat-label">Happy Clients</div>
+            <div class="stat-trend">
+                <i class="fas fa-star"></i>
+                <span>4.9 Rating</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-number" data-target="22">0</div>
+            <div class="stat-label">Years of Excellence</div>
+            <div class="stat-trend">
+                <i class="fas fa-award"></i>
+                <span>Award Winning</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section - Enhanced -->
+<section id="testimonials" class="testimonials-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span>✦ CLIENT LOVE ✦</span>
+        </div>
+        <h2 class="section-title">Timeless Praise</h2>
+        <p class="section-subtitle">What our clients say about their experience with us</p>
+    </div>
+    
+    <div class="testimonials-slider">
+        <div class="swiper testimonial-swiper">
+            <div class="swiper-wrapper" id="testimonialWrap">
+
+                <!-- Testimonial 1 -->
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">"An unparalleled experience. They understood our taste perfectly and found us our dream home within weeks. The attention to detail and personalized service exceeded all expectations."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>James</h4>
+                                <div class="author-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">"Seamless transaction and breathtaking portfolio. The team guided us through every step with professionalism and genuine care. Couldn't have asked for a better experience."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Michael.</h4>
+                                <div class="author-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">"The gold standard of real estate. Highly recommended for anyone looking for luxury properties. Their market knowledge and negotiation skills are unmatched."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Deng.</h4>
+                                <div class="author-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">"Exceptional service from start to finish. The team went above and beyond to ensure we found the perfect investment property. Truly world-class!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Robert Gatluak</h4>
+                                <div class="author-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">"Working with this team was an absolute pleasure. They listened to our needs and delivered beyond expectations. The property we found is perfect!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Sarah</h4>
+                                <div class="author-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+    
+    <div class="testimonial-cta">
+        <div class="rating-summary">
+            <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <span class="rating-text">4.9 out of 5 based on 1,200+ reviews</span>
+        </div>
+        <a href="#contact" class="share-feedback">Share Your Experience <i class="fas fa-arrow-right"></i></a>
+    </div>
+</section>
+
+    <section>
+        <h2 class="section-title">📍 Prestige Locations</h2>
+        <div id="interactiveMap"></div>
+    </section>
+
+   <!-- Mortgage Calculator Section - Enhanced -->
+<section class="calculator-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span>✦ FINANCIAL TOOLS ✦</span>
+        </div>
+        <h2 class="section-title">Mortgage Calculator</h2>
+        <p class="section-subtitle">Estimate your monthly payments and plan your investment wisely</p>
+    </div>
+    
+    <div class="calculator-wrapper">
+        <div class="calculator-card">
+            <div class="calculator-icon">
+                <i class="fas fa-calculator"></i>
+            </div>
+            
+            <div class="calculator-input-group">
+                <div class="input-field">
+                    <label>
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Loan Amount</span>
+                    </label>
+                    <input type="number" id="loanAmount" placeholder="Enter amount" class="modern-input">
+                    <div class="input-hint">Minimum: $50,000</div>
+                </div>
+                
+                <div class="input-field">
+                    <label>
+                        <i class="fas fa-percent"></i>
+                        <span>Interest Rate</span>
+                    </label>
+                    <input type="number" id="interestRate" placeholder="Annual %" class="modern-input" step="0.1">
+                    <div class="input-hint">Current market rate: 4.5% - 6.5%</div>
+                </div>
+                
+                <div class="input-field">
+                    <label>
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Loan Term</span>
+                    </label>
+                    <input type="number" id="loanYears" placeholder="Years" class="modern-input">
+                    <div class="input-hint">15, 20, or 30 years typical</div>
+                </div>
+            </div>
+            
+            <button onclick="calculateMortgage()" class="calculate-btn">
+                <span>Calculate Payment</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div id="mortgageResult" class="mortgage-result-container" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Your Monthly Payment</h3>
+                    </div>
+                    <div class="result-amount" id="resultAmount">$0</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span>Principal & Interest</span>
+                            <strong id="principalInterest">$0</strong>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Estimated Property Tax</span>
+                            <strong>$0</strong>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Home Insurance</span>
+                            <strong>$0</strong>
+                        </div>
+                        <div class="breakdown-total">
+                            <span>Total Monthly Cost</span>
+                            <strong id="totalCost">$0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="calculator-info">
+            <div class="info-card">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Pro Tip</h4>
+                <p>A 20% down payment helps avoid private mortgage insurance (PMI) and may secure better rates.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-chart-pie"></i>
+                <h4>Affordability Rule</h4>
+                <p>Your monthly housing costs shouldn't exceed 28% of your gross monthly income.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section - Enhanced -->
+<section class="faq-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span>✦ KNOWLEDGE BASE ✦</span>
+        </div>
+        <h2 class="section-title">Curated Inquiries</h2>
+        <p class="section-subtitle">Answers to the most frequently asked questions about luxury real estate</p>
+    </div>
+    
+    <div class="faq-container" id="faqContainer">
+        <!-- FAQ Items will be dynamically added or can be manually added here -->
+    </div>
+    
+    <div class="faq-cta">
+        <p>Still have questions?</p>
+        <a href="#contact" class="ask-question-btn">
+            <i class="fas fa-headset"></i>
+            <span>Ask Our Experts</span>
+        </a>
+    </div>
+</section>
+
+<!-- Blog Section - Enhanced -->
+<section id="blog" class="blog-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span>✦ LATEST INSIGHTS ✦</span>
+        </div>
+        <h2 class="section-title">The Havenly Edit</h2>
+        <p class="section-subtitle">Expert insights, market trends, and luxury living inspiration</p>
+    </div>
+    
+    <div class="blog-grid" id="blogGrid">
+        <!-- Blog Post 1 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="RR1.jpg" alt="Smart Homes">
+                <div class="blog-category">Technology</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> March 15, 2026</span>
+                    <span><i class="fas fa-clock"></i> 5 min read</span>
+                </div>
+                <h3 class="blog-title">The Future of Smart Homes</h3>
+                <p class="blog-excerpt">Discover how AI and IoT are transforming luxury living spaces with intelligent automation and sustainable features.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(1); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Blog Post 2 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="LL3.jpg" alt="Market Trends">
+                <div class="blog-category">Market Trends</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> March 10, 2026</span>
+                    <span><i class="fas fa-clock"></i> 8 min read</span>
+                </div>
+                <h3 class="blog-title">2026 Land Outlook</h3>
+                <p class="blog-excerpt">Expert predictions on emerging markets, pricing trends, and investment opportunities in prime locations worldwide.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(2); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Blog Post 3 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="HHH3.jpg" alt="Architecture">
+                <div class="blog-category">Architecture</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> March 5, 2026</span>
+                    <span><i class="fas fa-clock"></i> 6 min read</span>
+                </div>
+                <h3 class="blog-title">Sustainable Luxury Architecture</h3>
+                <p class="blog-excerpt">Exploring eco-friendly designs that combine environmental responsibility with uncompromised elegance.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(3); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Blog Post 4 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="HH2.jpg" alt="Interior Design">
+                <div class="blog-category">Design</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> February 28, 2026</span>
+                    <span><i class="fas fa-clock"></i> 4 min read</span>
+                </div>
+                <h3 class="blog-title">Interior Design Trends 2026</h3>
+                <p class="blog-excerpt">From biophilic elements to warm minimalism, discover what's shaping luxury interiors this year.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(4); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Blog Post 5 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="PP2.jpg" alt="Investment">
+                <div class="blog-category">Investment</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> February 20, 2026</span>
+                    <span><i class="fas fa-clock"></i> 7 min read</span>
+                </div>
+                <h3 class="blog-title">Real Estate Investment Strategies</h3>
+                <p class="blog-excerpt">Expert advice on building wealth through strategic property investments in today's market.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(5); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Blog Post 6 -->
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="R1.jpg" alt="Lifestyle">
+                <div class="blog-category">Lifestyle</div>
+                <div class="blog-overlay"></div>
+            </div>
+            <div class="blog-content">
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar-alt"></i> February 15, 2026</span>
+                    <span><i class="fas fa-clock"></i> 5 min read</span>
+                </div>
+                <h3 class="blog-title">Curating the Perfect Home Office</h3>
+                <p class="blog-excerpt">Design tips for creating a productive and inspiring workspace within your luxury home.</p>
+                <a href="#" class="read-more" onclick="showBlogPost(6); return false;">
+                    <span>Read Article</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="blog-footer">
+        <button class="view-all-blogs" onclick="viewAllBlogs()">
+            <span>View All Articles</span>
+            <i class="fas fa-newspaper"></i>
+        </button>
+    </div>
+</section>
+
+    <section id="contact">
+        <h2 class="section-title">✉️ Inquire With Us</h2>
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Full name" required>
+            <input type="email" placeholder="Email address">
+            <textarea rows="3" placeholder="Tell us about your vision"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Schedule Viewing Modal -->
+    <div id="viewingModal" class="modal">
+        <div class="modal-content">
+            <h3>Schedule Private Viewing</h3>
+            <input id="viewPropId" placeholder="Property ID" readonly>
+            <input type="date" id="viewingDate">
+            <input type="time" id="viewingTime">
+            <button onclick="submitViewing()">Submit Request</button>
+            <button onclick="closeModal()" class="modal-close">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div id="propertyDetailModal" class="modal">
+        <div class="modal-content property-detail-content">
+            <span class="close-detail" onclick="closePropertyDetail()">&times;</span>
+            <div class="property-detail-gallery" id="propertyDetailGallery"></div>
+            <div class="property-detail-info" id="propertyDetailInfo"></div>
+        </div>
+    </div>
+
+    <div class="whatsapp-float" onclick="window.open('https://wa.me/1234567890', '_blank')">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer class="footer">
+    <div class="footer-waves">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+            <path fill="#1a2c3e" fill-opacity="1" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,181.3C672,181,768,203,864,208C960,213,1056,203,1152,186.7C1248,171,1344,149,1392,138.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+        </svg>
+    </div>
+    
+    <div class="footer-main">
+        <div class="footer-container">
+            <!-- Brand Section -->
+            <div class="footer-column brand-column">
+                <div class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">GOLDENFIELD</span>
+                </div>
+                <p class="brand-description">Curated Estates, Timeless Service — Redefining luxury real estate with unparalleled expertise and white-glove concierge service.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links Section -->
+            <div class="footer-column">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#properties"><i class="fas fa-chevron-right"></i> Properties</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                    <li><a href="#blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="footer-column">
+                <h4 class="footer-title">Contact Info</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <span class="info-label">Phone</span>
+                            <a href="tel:+15551234567">+211 922 191 000</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <span class="info-label">Email</span>
+                            <a href="mailto:hello@havenly.com">hello@goldenfieldrealestate.com</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span class="info-label">Address</span>
+                            <span>Juba, South Sudan</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter Section -->
+            <div class="footer-column newsletter-column">
+                <h4 class="footer-title">Stay Inspired</h4>
+                <p class="newsletter-text">Subscribe to receive exclusive property alerts, market insights, and luxury living inspiration.</p>
+                <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+                    <div class="form-group">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="trust-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your privacy is protected</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="copyright">© 2026 GOLDENFIELD. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Cookie Policy</a> | <a href="#">BUILT BY YAK TECHNOLOGIES</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
